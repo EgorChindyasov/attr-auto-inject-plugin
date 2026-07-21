@@ -27,6 +27,12 @@
     "test": "jest --no-cache --watch-All",
     "test:coverage": "npm run test -- --coverage"
   },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/EgorChindyasov/attr-auto-inject-plugin.git"
+  },
+  "bugs": "https://github.com/EgorChindyasov/attr-auto-inject-plugin/issues",
+  "homepage": "https://github.com/EgorChindyasov/attr-auto-inject-plugin",
   "keywords": [
     "unplugin",
     "webpack",
@@ -37,7 +43,7 @@
     "tsx",
     "automatic generation"
   ],
-  "author": "",
+  "author": "Egor Chindyasov <egor@chindyasov.ru>",
   "license": "MIT",
   "dependencies": {
     "magic-string": "^0.30.0",
