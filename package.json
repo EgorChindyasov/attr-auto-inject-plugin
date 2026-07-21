@@ -1,6 +1,6 @@
 {
   "name": "attr-auto-inject-plugin",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plugin for automatic HTML attribute generation",
   "type": "module",
   "main": "./dist/index.cjs",
