@@ -3,7 +3,7 @@ import { defineConfig } from 'tsup';
 export default defineConfig({
   entry: {
     index: 'src/index.ts',
-    'webpack-loader': 'src/webpack-loader.ts',
+    'webpack-loader': 'src/webpack-loader/index.ts',
   },
   format: ['cjs', 'esm'],
   dts: true,
@@ -11,7 +11,7 @@ export default defineConfig({
   outDir: 'dist',
   splitting: false,
   sourcemap: false,
-  external: ['typescript', 'path', 'oxc-parser', '@oxc-project/types', 'magic-string'],
+  external: ['typescript', 'path', 'oxc-parser', 'magic-string'],
   treeshake: false,
   minify: false,
 });

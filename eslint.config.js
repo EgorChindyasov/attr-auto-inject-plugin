@@ -2,6 +2,7 @@ import eslint from '@eslint/js';
 import tseslint from 'typescript-eslint';
 import prettier from 'eslint-plugin-prettier';
 import eslintConfigPrettier from 'eslint-config-prettier';
+import importPlugin from 'eslint-plugin-import';
 import { readFileSync } from 'fs';
 
 const prettierConfig = JSON.parse(readFileSync('./.prettierrc', 'utf8'));
@@ -15,8 +16,16 @@ export default tseslint.config(
       ecmaVersion: 2022,
       sourceType: 'module',
     },
+    settings: {
+      'import/resolver': {
+        node: {
+          extensions: ['.ts', '.js'],
+        },
+      },
+    },
     plugins: {
       prettier: prettier,
+      import: importPlugin,
     },
     rules: {
       "no-console": "warn",
@@ -25,10 +34,32 @@ export default tseslint.config(
       "comma-dangle": ["error", "always-multiline"],
       "indent": ["error", 2],
       "prettier/prettier": ["error", prettierConfig],
+      
+      "import/order": [
+        "error",
+        {
+          "groups": [
+            "builtin",
+            "external",
+            "internal",
+            "parent",
+            "sibling",
+            "index",
+            "type"
+          ],
+          "newlines-between": "always",
+          "alphabetize": {
+            "order": "asc",
+            "caseInsensitive": true
+          }
+        }
+      ],
+      "import/no-duplicates": "error",
+      "import/named": "error",
     },
   },
   eslintConfigPrettier,
   {
-    ignores: ['dist', 'node_modules'],
+    ignores: ['dist', 'coverage', 'node_modules'],
   }
 );
