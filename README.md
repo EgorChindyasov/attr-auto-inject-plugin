@@ -8,7 +8,7 @@ Automatic generation of `data-testid` attributes for React components.
 |---------------|--------------|
 | Webpack       | ✅ Supported |
 | Rspack        | ✅ Supported |
-| Vite          | 🚧 Coming soon |
+| Vite          | ✅ Supported |
 
 ## Features
 
@@ -62,6 +62,21 @@ export default {
     }),
   ],
 };
+```
+
+### Vite
+
+```javascript
+import { defineConfig } from 'vite'
+import { attrAutoInjectVite } from 'attr-auto-inject-plugin'
+
+export default defineConfig({
+  plugins: [
+    attrAutoInjectVite({
+      attributeName: 'data-testid',
+    }),
+  ],
+})
 ```
 
 ## Options

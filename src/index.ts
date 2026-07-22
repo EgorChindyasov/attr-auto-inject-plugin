@@ -38,3 +38,4 @@ const unpluginAttrAutoInject = createUnplugin<BasePluginOptions>((options) => {
 });
 
 export const attrAutoInjectRspack = unpluginAttrAutoInject.rspack;
+export const attrAutoInjectVite = unpluginAttrAutoInject.vite;
