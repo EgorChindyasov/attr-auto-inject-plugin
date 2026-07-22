@@ -37,8 +37,10 @@
     "unplugin",
     "webpack",
     "rspack",
+    "vite",
     "data-testid",
     "react",
+    "html",
     "jsx",
     "tsx",
     "automatic generation"
